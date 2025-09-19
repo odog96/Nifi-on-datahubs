@@ -104,4 +104,49 @@ nodeCount=0,instanceGroupName=gateway,instanceGroupType=CORE,instanceType=m5.2xl
 
 ---
 
-*Note: Phase 3 (Configuration Setup) and Phase 4 (Final NiFi Setup & Verification) will be added in subsequent updates.*
+## Phase 3: Configuration Setup
+
+**Goal:** Securely connect the NiFi cluster to the Hive cluster using automated scripts.
+
+### Prerequisites
+- Ensure you have the automation scripts: `gather-hive-details.sh` and `deploy-to-nifi.sh`
+- Your SSH private key should be at `~/.ssh/cloudera-datahub-key` (or update the `SSH_KEY` variable in both scripts)
+
+### Step 1: Set Script Permissions
+```bash
+chmod +x gather-hive-details.sh
+chmod +x deploy-to-nifi.sh
+```
+
+### Step 2: Configure Target Nodes
+Create two text files in the same directory as your scripts:
+
+**hive-node.txt** - Add the hostname of your Data Engineering cluster's master node:
+```
+your-dataeng-master-hostname.cloudera.site
+```
+
+**nifi-node-list.txt** - Add all NiFi cluster node hostnames (one per line):
+```
+nifi-node1.cloudera.site
+nifi-node2.cloudera.site
+nifi-node3.cloudera.site
+```
+
+### Step 3: Run the Scripts
+1. **Gather configuration from Hive cluster:**
+   ```bash
+   ./gather-hive-details.sh
+   ```
+   - When prompted, enter your workload password
+
+2. **Deploy configuration to NiFi cluster:**
+   ```bash
+   ./deploy-to-nifi.sh
+   ```
+   - When prompted, enter your workload password
+   - Type `yes` when asked about connecting to new hosts
+
+**What happens:** These scripts create a secure Kerberos identity for NiFi and deploy the necessary configuration files (`core-site.xml`, `hive-site.xml`, and keytab) to all NiFi nodes.
+
+*Note: Phase 4 (Final NiFi Setup & Verification) will be added in subsequent updates.*
