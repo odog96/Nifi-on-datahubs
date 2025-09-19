@@ -1,0 +1,11 @@
+beeline_test.sh
+core-site.xml
+hive-site.xml
+krb5.conf
+keytab-explore.sh
+keytab-finder.sh
+hive.keytab
+archive/*
+focused_scripts/*
+.venv/*
+
